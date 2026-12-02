@@ -1,0 +1,111 @@
+---
+title: Icon Button
+description: A bare icon for headers and toolbars. One label names it for screen readers and shows as its tooltip.
+---
+
+<Preview>
+  <IconButtonDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/icon-button.json
+```
+
+This adds `components/ui/icon-button.tsx`, [`tooltip.tsx`](/docs/components/tooltip) and [`kbd.tsx`](/docs/components/kbd), installs `@base-ui/react` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet. Mount [`TooltipProvider`](/docs/components/tooltip#installation) once, so the tooltips open at once.
+
+## Usage
+
+```tsx
+import { Bell } from 'lucide-react';
+import { IconButton } from '@/components/ui/icon-button';
+
+export function Notifications() {
+  return (
+    <IconButton label="Notifications" onClick={openNotifications}>
+      <Bell size={20} strokeWidth={2} absoluteStrokeWidth />
+    </IconButton>
+  );
+}
+```
+
+The button is 36px square with no fill, for a 20px icon. It is the `aria-label` and the tooltip at once, so the two can't drift apart.
+
+For a round button with a fill and a hover colour, use [Button](/docs/components/button) with `size="icon-medium"` instead.
+
+## Colour
+
+The icon is the text colour, `text-primary` by default. Pass a `text-*` class to change it. A disabled icon button turns `text-disabled`.
+
+<Preview>
+  <IconButtonColorDemo />
+</Preview>
+
+```tsx
+<IconButton label="Settings" className="text-text-secondary hover:text-text-primary">
+  <Settings size={20} strokeWidth={2} absoluteStrokeWidth />
+</IconButton>
+
+<IconButton label="Settings" disabled>
+  <Settings size={20} strokeWidth={2} absoluteStrokeWidth />
+</IconButton>
+```
+
+## Shortcut
+
+`shortcut` adds key caps to the tooltip. It doesn't bind the keys: listen for them yourself.
+
+```tsx
+<IconButton label="Search" shortcut={['⌘', 'K']} onClick={openSearch}>
+  <Search size={20} strokeWidth={2} absoluteStrokeWidth />
+</IconButton>
+```
+
+## Without a tooltip
+
+Set `tooltip={false}` when the icon is clear without one, or when something else already explains it. The label is still read out.
+
+```tsx
+<IconButton label="Close" tooltip={false} onClick={close}>
+  <X size={20} strokeWidth={2} absoluteStrokeWidth />
+</IconButton>
+```
+
+## Links
+
+`IconLink` looks the same but goes to a page. It renders an `<a>`, so screen readers announce a link. Pass your router's link with `render`:
+
+```tsx
+import Link from 'next/link';
+import { IconLink } from '@/components/ui/icon-button';
+
+<IconLink label="Saved" render={<Link href="/saved" />}>
+  <Bookmark size={20} strokeWidth={2} absoluteStrokeWidth />
+</IconLink>
+```
+
+## Props
+
+### IconButton
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | Required |
+| `tooltip` | `boolean` | `true` |
+| `shortcut` | `string[]` | |
+| `tooltipSide` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` |
+
+IconButton also accepts every prop of the [Base UI Button](https://base-ui.com/react/components/button), including `disabled` and `render`.
+
+### IconLink
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | Required |
+| `tooltip` | `boolean` | `true` |
+| `shortcut` | `string[]` | |
+| `tooltipSide` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | `<a>` |
+
+IconLink also accepts every prop of an `<a>` element.

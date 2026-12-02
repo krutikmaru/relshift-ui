@@ -1,0 +1,66 @@
+---
+title: Avatar
+description: A profile picture that falls back to the first letter of the name. Circles for people, squircles for teams.
+---
+
+<Preview>
+  <Avatar name="Ada Lovelace" src="/images/avatar.svg" />
+  <Avatar name="Ada Lovelace" />
+  <Avatar name="Relshift" shape="squircle" />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/avatar.json
+```
+
+This adds `components/ui/avatar.tsx`, installs `@base-ui/react` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+```tsx
+import { Avatar } from '@/components/ui/avatar';
+
+export function Author({ user }: { user: { name: string; image: string | null } }) {
+  return <Avatar name={user.name} src={user.image} />;
+}
+```
+
+`name` is read out as "Avatar of …". Its first letter shows on grey when there is no `src`, or when the image fails to load. While an image loads, the avatar stays blank for up to 600ms before the letter shows, so a fast image doesn't flash it.
+
+## Sizes
+
+The avatar is 40px. Give it a `size-*` class for any other size; the letter scales with it.
+
+<Preview>
+  <Avatar name="Ada Lovelace" className="size-6" />
+  <Avatar name="Ada Lovelace" />
+  <Avatar name="Ada Lovelace" className="size-20" />
+  <Avatar name="Ada Lovelace" src="/images/avatar.svg" className="size-30" />
+</Preview>
+
+```tsx
+<Avatar name="Ada Lovelace" className="size-6" />
+<Avatar name="Ada Lovelace" className="size-20" />
+<Avatar name="Ada Lovelace" src={image} className="size-30" />
+```
+
+## Shapes
+
+`circle` is for people. `squircle` rounds the corners by 30% of the size, and is for teams and workspaces.
+
+```tsx
+<Avatar name="Relshift" shape="squircle" className="size-20" />
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `name` | `string` | Required |
+| `src` | `string \| null` | |
+| `shape` | `"circle" \| "squircle"` | `"circle"` |
+| `className` | `string` | |
+
+Avatar also accepts the other props of the [Base UI Avatar](https://base-ui.com/react/components/avatar) root. Images load without sending a referrer, because Google and GitHub profile pictures refuse requests that do.

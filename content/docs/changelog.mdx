@@ -12,3 +12,7 @@ description: What changed in each release.
 - Redesigned the docs site with the new theme.
 - Added [Segmented Control](/docs/components/segmented-control): text and icon options on a track with a sliding pill, in `medium`, `large` and `responsive` sizes and `default`, `glass` and `ghost` variants. `SegmentedNav` does the same with links, for switching pages.
 - Code blocks in the docs use GitHub's current light and dark themes.
+- Added [Tooltip](/docs/components/tooltip), [Icon Button](/docs/components/icon-button), [Kbd](/docs/components/kbd), [Spinner](/docs/components/spinner), [Badge](/docs/components/badge), [Tag](/docs/components/tag), [Avatar](/docs/components/avatar) and [Switch](/docs/components/switch).
+- Button now installs Spinner and uses it for its `loading` state. It looks the same.
+- Tooltips are dark glass in both themes, like menus; they no longer turn white in dark mode. The theme drops `glass-tooltip` and `glass-text-on-tooltip`, and `glass-tooltip-shortcut` stays the same in dark mode. Only coachmarks (`glass-coachmark`) turn white.
+- Added [Coachmark](/docs/components/coachmark): a one-time hint with an arrow and a close button that points at a control. It stays open until the close button or Esc.

@@ -1,0 +1,114 @@
+---
+title: Coachmark
+description: A one-time hint that points new users at a control, with an arrow and a close button. It stays until the user dismisses it.
+---
+
+<Preview>
+  <CoachmarkDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/coachmark.json
+```
+
+This adds `components/ui/coachmark.tsx`, installs `@base-ui/react`, `cn` and `lucide-react`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## When to use it
+
+A coachmark points at one control and says, in one sentence, that it's there or what it does: "Switch to Web apps here", "Filters moved here". Use it for a useful feature that is easy to miss, or to announce something that moved.
+
+- Show it once. After the user dismisses it, don't show it again.
+- Show one at a time, on the screen where the feature is used.
+- If a control needs a coachmark before anyone understands it, consider a clearer label first.
+
+A [Tooltip](/docs/components/tooltip) is different: it explains a control when the user hovers it, and goes away when they move on. A coachmark comes to the user unasked, so it stays until they close it.
+
+## Usage
+
+Wrap the control it points at. Your app decides when it shows and remembers when it has been dismissed:
+
+```tsx
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Coachmark } from '@/components/ui/coachmark';
+import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
+
+const key = 'hint:web-apps';
+
+export function PlatformSwitch() {
+  const [open, setOpen] = useState(false);
+
+  // Show it to people who haven't dismissed it yet.
+  useEffect(() => setOpen(localStorage.getItem(key) === null), []);
+
+  return (
+    <SegmentedControl defaultValue="ios" aria-label="Platform">
+      <SegmentedControlItem value="ios">iOS</SegmentedControlItem>
+      <Coachmark
+        content="Switch to Web apps here"
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next);
+          if (!next) localStorage.setItem(key, 'dismissed');
+        }}
+      >
+        <SegmentedControlItem value="web">Web</SegmentedControlItem>
+      </Coachmark>
+    </SegmentedControl>
+  );
+}
+```
+
+The child must be one element that accepts a ref and props. Coachmark adds no element around it, so it works inside a segmented control, a toolbar or a list.
+
+## Closing
+
+The coachmark closes when the user clicks its close button or presses Esc, and `onOpenChange` is called with `false`. Clicking anywhere else leaves it open, including on the control it points at. Close it yourself when the user has found the feature:
+
+```tsx
+<SegmentedControl
+  onValueChange={(value) => {
+    if (value === 'web') setOpen(false);
+  }}
+>
+```
+
+It waits until the page has loaded and the browser is idle before it appears, so it never pops up while the page is still arriving. Opening it doesn't move keyboard focus, so it never interrupts typing. While the control is scrolled out of view, the coachmark hides with it.
+
+## Side
+
+The coachmark opens below the control, with its arrow 5px from it, and moves to the other side when there is no room. It keeps 12px from the edges of the window. Choose another side with `side`, and the gap with `sideOffset`.
+
+<Preview>
+  <CoachmarkSidesDemo />
+</Preview>
+
+```tsx
+<Coachmark content="Filters moved here" side="right" open={open} onOpenChange={setOpen}>
+  <Button variant="secondary">Filters</Button>
+</Coachmark>
+```
+
+## Colour
+
+Coachmarks are dark glass in light mode and white glass in dark mode, from the `glass-coachmark` and `glass-text-on-coachmark` [tokens](/docs/theming#glass). They are the one glass surface that changes with the theme, so they stand out against menus and tooltips.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `ReactNode` | Required |
+| `children` | `ReactElement` | Required |
+| `open` | `boolean` | |
+| `defaultOpen` | `boolean` | `false` |
+| `onOpenChange` | `(open: boolean, details) => void` | |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number` | `5` |
+| `closeLabel` | `string` | `"Dismiss"` |
+| `className` | `string` | |
+
+`className` styles the coachmark itself. `details.reason` in `onOpenChange` is `"close-press"` or `"escape-key"`.

@@ -128,10 +128,8 @@ export const colors = {
   'selection-inverse': ['hsl(0 0% 100% / 28%)', 'hsl(0 0% 8% / 16%)'],
   'selection-on-brand': [white(28), white(28)],
 
-  // Tooltips and coachmarks flip with the theme: dark glass in light mode, white glass in dark mode.
-  'glass-tooltip': [black(88), white(96)],
-  'glass-text-on-tooltip': [n(0), n(100)],
-  'glass-tooltip-shortcut': [white(10), black(10)],
+  // Coachmarks (onboarding hints that point at a control) are the one glass surface that
+  // flips: dark glass in light mode, white glass in dark mode. Tooltips don't; they are plain glass.
   'glass-coachmark': [black(88), white(96)],
   'glass-text-on-coachmark': [n(0), n(100)],
 } as const satisfies Record<string, readonly [string, string]>;
@@ -166,6 +164,8 @@ export const glass = {
   'glass-cell-button': 'hsl(0 0% 46% / 48%)',
   'glass-cell-button-hover': 'hsl(0 0% 46% / 56%)',
   'glass-divider': gray(8),
+  /** Key caps for a shortcut inside a tooltip. */
+  'glass-tooltip-shortcut': white(10),
   'glass-border-primary': gray(88),
   'glass-border-primary-hover': gray(100),
   'glass-border-secondary': gray(8),

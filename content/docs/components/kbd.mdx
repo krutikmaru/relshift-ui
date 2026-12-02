@@ -1,0 +1,62 @@
+---
+title: Kbd
+description: Keyboard shortcuts as key caps, for the page, glass surfaces and tooltips.
+---
+
+<Preview>
+  <Kbd keys={['⌘', 'K']} />
+  <Kbd keys={['⌃', '1']} />
+  <Kbd keys={['Esc']} />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/kbd.json
+```
+
+This adds `components/ui/kbd.tsx`, installs `class-variance-authority` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+Pass the keys in the order they are pressed. Each key becomes its own cap.
+
+```tsx
+import { Kbd } from '@/components/ui/kbd';
+
+export function SearchHint() {
+  return (
+    <p>
+      Press <Kbd keys={['⌘', 'K']} /> to search.
+    </p>
+  );
+}
+```
+
+## Variants
+
+| Variant | Use it for |
+| --- | --- |
+| `default` | The page. A grey tint with grey text. |
+| `glass` | Menus, the search dialog and other glass surfaces. |
+| `tooltip` | Inside a tooltip. [Tooltip](/docs/components/tooltip)'s `shortcut` prop uses it for you. |
+
+<Preview>
+  <div className="flex h-14 w-60 items-center justify-between rounded-menu bg-glass-background-primary px-[18px] text-glass-text-primary shadow-glass backdrop-blur-glass">
+    <span className="type-body-bold">Search</span>
+    <Kbd variant="glass" keys={['⌘', 'K']} />
+  </div>
+</Preview>
+
+```tsx
+<Kbd variant="glass" keys={['⌘', 'K']} />
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `keys` | `string[]` | Required |
+| `variant` | `"default" \| "glass" \| "tooltip"` | `"default"` |
+
+Kbd also accepts every prop of a `<kbd>` element.

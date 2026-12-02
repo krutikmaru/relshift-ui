@@ -1,0 +1,146 @@
+---
+title: Tooltip
+description: A short glass hint that appears when a control is hovered or focused, with an optional keyboard shortcut.
+---
+
+<Preview>
+  <Tooltip content="Save to collection">
+    <Button variant="secondary">Hover me</Button>
+  </Tooltip>
+  <Tooltip content="Search" shortcut={['⌘', 'K']}>
+    <Button variant="secondary">With a shortcut</Button>
+  </Tooltip>
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/tooltip.json
+```
+
+This adds `components/ui/tooltip.tsx` and [`components/ui/kbd.tsx`](/docs/components/kbd), installs `@base-ui/react` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+Then mount `TooltipProvider` once, around your app. With it, tooltips open as soon as the pointer arrives, and moving from one control to the next swaps them without animating. Without it, each tooltip waits 600ms.
+
+```tsx title="app/layout.tsx"
+import { TooltipProvider } from '@/components/ui/tooltip';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+## Usage
+
+Wrap the control the tooltip describes. The control itself becomes the trigger: Tooltip adds no element around it.
+
+```tsx
+import { Link2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Tooltip } from '@/components/ui/tooltip';
+
+export function CopyLink() {
+  return (
+    <Tooltip content="Copy link">
+      <Button variant="ghost" size="icon-medium" aria-label="Copy link">
+        <Link2 />
+      </Button>
+    </Tooltip>
+  );
+}
+```
+
+The child must be one element that accepts a ref and props: a `<button>`, an `<a>`, or a component that passes them on, such as Button. It can also be the trigger of a menu or a popover:
+
+```tsx
+<Tooltip content="More">
+  <Menu.Trigger aria-label="More">
+    <Ellipsis />
+  </Menu.Trigger>
+</Tooltip>
+```
+
+A tooltip is a hint for sighted users, not a label. An icon-only control still needs an `aria-label`. [Icon Button](/docs/components/icon-button) does both from one `label` prop.
+
+## Shortcut
+
+`shortcut` adds key caps after the text.
+
+```tsx
+<Tooltip content="Search" shortcut={['⌘', 'K']}>
+  <Button variant="secondary">Search</Button>
+</Tooltip>
+```
+
+## Side
+
+Tooltips open below their trigger, 8px away, and move to the other side when there is no room. Choose another side with `side`, and the gap with `sideOffset`.
+
+<Preview>
+  <Tooltip content="Top" side="top">
+    <Button variant="tertiary">Top</Button>
+  </Tooltip>
+  <Tooltip content="Right" side="right">
+    <Button variant="tertiary">Right</Button>
+  </Tooltip>
+  <Tooltip content="Bottom">
+    <Button variant="tertiary">Bottom</Button>
+  </Tooltip>
+  <Tooltip content="Left" side="left">
+    <Button variant="tertiary">Left</Button>
+  </Tooltip>
+</Preview>
+
+```tsx
+<Tooltip content="Top" side="top">
+  <Button variant="tertiary">Top</Button>
+</Tooltip>
+```
+
+## Long text
+
+Tooltips are at most 220px wide and wrap after that. A line break in a string starts a new line:
+
+```tsx
+<Tooltip content={'Private collection\nOnly you can see it'}>
+  <Button variant="secondary">Private</Button>
+</Tooltip>
+```
+
+## Phones
+
+Tooltips don't show below 720px, where there is no hover to show them on. Don't put anything in a tooltip that people on phones need.
+
+## Props
+
+### Tooltip
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `content` | `ReactNode` | Required |
+| `children` | `ReactElement` | Required |
+| `shortcut` | `string[]` | |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` |
+| `align` | `"start" \| "center" \| "end"` | `"center"` |
+| `sideOffset` | `number` | `8` |
+| `delay` | `number` | The provider's delay |
+| `disabled` | `boolean` | `false` |
+| `className` | `string` | |
+
+`className` styles the tooltip itself, not the trigger.
+
+### TooltipProvider
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `delay` | `number` | `0` |
+| `closeDelay` | `number` | `0` |
+| `timeout` | `number` | `400` |
+
+`timeout` is how long after one tooltip closes that the next one still opens without a delay. TooltipProvider also accepts every prop of the [Base UI Tooltip Provider](https://base-ui.com/react/components/tooltip).

@@ -3,7 +3,7 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import { Geist_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 import { SearchDialog } from '@/components/site/search-dialog';
-import { TooltipProvider } from '@/components/site/tooltip';
+import { TooltipProvider } from '@/registry/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { appDescription, appName } from '@/lib/shared';
 import './global.css';

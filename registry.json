@@ -72,9 +72,6 @@
           "color-selection": "var(--selection)",
           "color-selection-inverse": "var(--selection-inverse)",
           "color-selection-on-brand": "var(--selection-on-brand)",
-          "color-glass-tooltip": "var(--glass-tooltip)",
-          "color-glass-text-on-tooltip": "var(--glass-text-on-tooltip)",
-          "color-glass-tooltip-shortcut": "var(--glass-tooltip-shortcut)",
           "color-glass-coachmark": "var(--glass-coachmark)",
           "color-glass-text-on-coachmark": "var(--glass-text-on-coachmark)",
           "color-glass-text-primary": "var(--glass-text-primary)",
@@ -100,6 +97,7 @@
           "color-glass-cell-button": "var(--glass-cell-button)",
           "color-glass-cell-button-hover": "var(--glass-cell-button-hover)",
           "color-glass-divider": "var(--glass-divider)",
+          "color-glass-tooltip-shortcut": "var(--glass-tooltip-shortcut)",
           "color-glass-border-primary": "var(--glass-border-primary)",
           "color-glass-border-primary-hover": "var(--glass-border-primary-hover)",
           "color-glass-border-secondary": "var(--glass-border-secondary)",
@@ -230,9 +228,6 @@
           "selection": "hsl(0 0% 8% / 14%)",
           "selection-inverse": "hsl(0 0% 100% / 28%)",
           "selection-on-brand": "hsl(0 0% 100% / 28%)",
-          "glass-tooltip": "hsl(0 0% 15% / 88%)",
-          "glass-text-on-tooltip": "hsl(0 0% 100%)",
-          "glass-tooltip-shortcut": "hsl(0 0% 100% / 10%)",
           "glass-coachmark": "hsl(0 0% 15% / 88%)",
           "glass-text-on-coachmark": "hsl(0 0% 100%)",
           "glass-text-primary": "hsl(0 0% 100%)",
@@ -258,6 +253,7 @@
           "glass-cell-button": "hsl(0 0% 46% / 48%)",
           "glass-cell-button-hover": "hsl(0 0% 46% / 56%)",
           "glass-divider": "hsl(0 0% 93% / 8%)",
+          "glass-tooltip-shortcut": "hsl(0 0% 100% / 10%)",
           "glass-border-primary": "hsl(0 0% 93% / 88%)",
           "glass-border-primary-hover": "hsl(0 0% 93% / 100%)",
           "glass-border-secondary": "hsl(0 0% 93% / 8%)",
@@ -363,9 +359,6 @@
           "selection": "hsl(0 0% 100% / 20%)",
           "selection-inverse": "hsl(0 0% 8% / 16%)",
           "selection-on-brand": "hsl(0 0% 100% / 28%)",
-          "glass-tooltip": "hsl(0 0% 100% / 96%)",
-          "glass-text-on-tooltip": "hsl(0 0% 8%)",
-          "glass-tooltip-shortcut": "hsl(0 0% 25% / 10%)",
           "glass-coachmark": "hsl(0 0% 100% / 96%)",
           "glass-text-on-coachmark": "hsl(0 0% 8%)",
           "background": "hsl(0 0% 8%)",
@@ -591,7 +584,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json"
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/spinner.json"
       ],
       "files": [
         {
@@ -616,6 +610,179 @@
       "files": [
         {
           "path": "src/registry/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard shortcut as key caps, such as ⌘ K. Default, glass and tooltip variants for the page, glass surfaces and tooltips.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Indeterminate 20px spinner in the text colour: a faint track and a turning arc. Keeps a 2px stroke at any size and becomes an announced status when given an aria-label.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Glass tooltip that slides 4px away from its trigger as it fades. Dark glass in both themes, with optional key caps for a shortcut. TooltipProvider makes tooltips open at once.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "A bare 36px icon for headers and toolbars whose label is both its accessible name and its tooltip. IconLink does the same for links.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Glass label for imagery and glass surfaces: a short word, or one icon in a 24px circle.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Small label for plain surfaces, such as PRO or Soon. Pill and label shapes in inverse, tertiary, outline and brand tones.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Profile picture that falls back to the first letter of the name when there is no image or it fails to load. Circle for people, squircle for teams.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "40×24 on/off switch: grey when off, black (white in dark mode) when on, lighter grey when disabled. Works in forms.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coachmark",
+      "type": "registry:ui",
+      "title": "Coachmark",
+      "description": "A one-time hint with an arrow and a close button that points new users at a control. Dark glass in light mode, white in dark mode. It stays open until the close button or Esc, and never moves focus.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/coachmark.tsx",
           "type": "registry:ui"
         }
       ]

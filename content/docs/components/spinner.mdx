@@ -1,0 +1,49 @@
+---
+title: Spinner
+description: A turning arc on a faint track, in the text colour, for work that is in progress.
+---
+
+<Preview>
+  <Spinner />
+  <Spinner className="size-4" />
+  <Spinner className="text-text-secondary" />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/spinner.json
+```
+
+This adds `components/ui/spinner.tsx`, installs `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+```tsx
+import { Spinner } from '@/components/ui/spinner';
+
+export function Loading() {
+  return <Spinner aria-label="Loading results" />;
+}
+```
+
+For a button that is busy, use [Button](/docs/components/button)'s `loading` prop instead. It puts this spinner over the label and keeps the button's width.
+
+## Size and colour
+
+The spinner is 20px. Change it with a `size-*` class; the stroke stays 2px at any size. It draws in `currentColor`, so it takes the colour of the text around it, or of a `text-*` class.
+
+```tsx
+<Spinner className="size-4" />
+<Spinner className="text-text-secondary" />
+```
+
+When the user asks for reduced motion, it turns once every 1.5 seconds instead of once a second.
+
+## Accessibility
+
+Without a label the spinner is hidden from screen readers, which suits a spinner next to text that already says what is happening. Give it an `aria-label` when it stands alone: it then becomes a status, and screen readers announce the label.
+
+## Props
+
+Spinner accepts every prop of an `<svg>` element.

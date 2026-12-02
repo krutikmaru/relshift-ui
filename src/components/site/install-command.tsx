@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CheckIcon, CopyIcon } from '@/components/site/icons';
-import { Tooltip } from '@/components/site/tooltip';
+import { Tooltip } from '@/registry/ui/tooltip';
 import { cn } from '@/lib/utils';
 
 /** A shell command on a grey pill, with a copy button at the end. */

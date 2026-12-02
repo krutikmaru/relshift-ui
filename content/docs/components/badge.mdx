@@ -1,0 +1,59 @@
+---
+title: Badge
+description: A glass label for imagery and glass surfaces, such as "New" on a thumbnail or a lock on a private item.
+---
+
+<Preview>
+  <BadgeDemo />
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/badge.json
+```
+
+This adds `components/ui/badge.tsx`, installs `class-variance-authority` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+```tsx
+import { Lock } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+
+export function Thumbnail() {
+  return (
+    <div className="relative overflow-hidden rounded-cell">
+      <img src="/screens/home.png" alt="Home screen" />
+      <div className="absolute top-4 left-4 flex items-center gap-x-1">
+        <Badge>New</Badge>
+        <Badge shape="icon">
+          <Lock size={12} aria-hidden />
+          <span className="sr-only">Locked</span>
+        </Badge>
+      </div>
+    </div>
+  );
+}
+```
+
+The badge is translucent grey glass with white text and a 24px backdrop blur, so it reads on any picture behind it, light or dark.
+
+## Shapes
+
+| Shape | Use it for |
+| --- | --- |
+| `label` | One short word, such as "New". 24px tall with 8px corners. |
+| `icon` | One 12px icon in a 24px circle. Add hidden text that says what it means, since the icon alone isn't read out. |
+
+## Badge or Tag
+
+Use Badge over imagery and on glass. On a plain page or card, use [Tag](/docs/components/tag): a solid or outlined label in the page's colours.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `shape` | `"label" \| "icon"` | `"label"` |
+
+Badge also accepts every prop of a `<span>` element. `badgeStyles` returns the classes, for putting the look on another element.

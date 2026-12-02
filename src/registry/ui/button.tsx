@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { Spinner } from "@/components/ui/spinner"
 
 /**
  * Pill button. Needs the Relshift theme (colour tokens and `type-*` utilities).
@@ -56,23 +57,6 @@ const buttonStyles = cva(
  */
 function buttonVariants(props?: Parameters<typeof buttonStyles>[0]) {
   return cn(buttonStyles(props))
-}
-
-/** 20px spinner in the label colour: a faint track and a turning arc. */
-function Spinner() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden
-      className="size-5 animate-spin motion-reduce:animate-[spin_1.5s_linear_infinite]"
-    >
-      <circle cx="10" cy="10" r="7.5" opacity={0.24} />
-      <path d="M17.5 10A7.5 7.5 0 0 0 10 2.5" strokeLinecap="round" />
-    </svg>
-  )
 }
 
 type ButtonProps = ButtonPrimitive.Props &

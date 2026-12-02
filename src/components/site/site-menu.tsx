@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRightIcon, DocumentIcon, GitHubIcon, MoreIcon, SparkleIcon } from '@/components/site/icons';
 import { ThemeSwitch } from '@/components/site/theme-switch';
-import { Tooltip } from '@/components/site/tooltip';
+import { Tooltip } from '@/registry/ui/tooltip';
 import { githubUrl } from '@/lib/shared';
 import { cn } from '@/lib/utils';
 

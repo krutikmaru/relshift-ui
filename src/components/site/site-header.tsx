@@ -5,7 +5,7 @@ import { Logo } from '@/components/site/logo';
 import { MobileNav } from '@/components/site/mobile-nav';
 import { SearchTrigger } from '@/components/site/search-trigger';
 import { SiteMenu } from '@/components/site/site-menu';
-import { Tooltip } from '@/components/site/tooltip';
+import { Tooltip } from '@/registry/ui/tooltip';
 import { buttonVariants } from '@/registry/ui/button';
 import { githubUrl, proUrl, signInUrl } from '@/lib/shared';
 import { source } from '@/lib/source';

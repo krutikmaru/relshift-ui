@@ -21,7 +21,7 @@ An open-source React component library, distributed as a shadcn-compatible regis
 | `src/theme/tokens.ts` | The design tokens. The only place they are defined. |
 | `scripts/build-theme.mts` | Builds `src/app/theme.css` and the `theme` item in `registry.json` from the tokens. |
 | `src/app/theme.css` | Generated. Never edit it. |
-| `src/components/site/` | Site chrome: header, search, menu, tooltip, icons. |
+| `src/components/site/` | Site chrome: header, search, menu, icons. The site's tooltips are the registry Tooltip. |
 | `src/components/docs/` | Docs shell and MDX blocks: sidebar, "On this page", callouts, cards, token swatches. |
 
 ## Design system
@@ -33,7 +33,7 @@ The look comes from one reference app. Its colours, sizes, radii, shadows, blur 
 - Set text with the `type-*` utilities (`type-body-bold`, `type-title-2`), never `text-sm` or `font-semibold`. They are `type-*` because `cn` reads any `text-*` it doesn't know as a colour and drops it next to `text-text-primary`.
 - Keyboard focus is `outline-none focus-visible:ring-4 focus-visible:ring-focus-ring` on every control.
 - Radii: `rounded-lg` 8px (tooltips, tags), `rounded-xl` 12px (menu rows, fields), `rounded-2xl` 16px, `rounded-3xl` 24px (modals), `rounded-menu` 20px, `rounded-card` 24px, `rounded-cell` 28px, `rounded-full` (buttons, pills). The theme pins these, so they are the same in any project.
-- Floating surfaces (menus, tooltips, toasts, search) are glass: `bg-glass-background-primary text-glass-text-primary shadow-glass backdrop-blur-glass`. Glass is dark in both themes; tooltips use `bg-glass-tooltip text-glass-text-on-tooltip`, which flip to white in dark mode.
+- Floating surfaces (menus, tooltips, toasts, search) are glass: `bg-glass-background-primary text-glass-text-primary shadow-glass backdrop-blur-glass`. Glass is dark in both themes, tooltips included. Only coachmarks (onboarding hints) flip to white in dark mode: `bg-glass-coachmark text-glass-text-on-coachmark`.
 - Code blocks in the docs use the Shiki themes `github-light-default` and `github-dark-default`, set in `src/lib/source.ts`. The grey panel behind them comes from `global.css`, not the theme.
 - Icons are 20px with 2px strokes. In registry components use lucide-react with `size={20} strokeWidth={2} absoluteStrokeWidth`; the site uses `src/components/site/icons.tsx`.
 - Inter is the typeface, self-hosted for its `ss07` stylistic set (see `src/app/layout.tsx`). Don't switch to the Google Fonts build: it drops stylistic sets.
@@ -41,7 +41,8 @@ The look comes from one reference app. Its colours, sizes, radii, shadows, blur 
 ## Adding a component
 
 1. Write `src/registry/ui/<name>.tsx`. Import `cn` from `"cn"`, not from `@/lib/utils`, so the file works in any project. Style it only with theme tokens and `type-*` utilities (see Design system).
-2. Add an item to `registry.json`. List every npm package the file imports in `dependencies`, and other registry items it uses in `registryDependencies`. Always include `http://localhost:3000/r/theme.json`.
+   To use another registry component, import it from `@/components/ui/<name>`, never `@/registry/ui/<name>`. `tsconfig.json` points that path at `src/registry/ui/`, and the shadcn CLI rewrites it to the user's `ui` alias. It would rewrite `@/registry/ui/<name>` to `@/components/<name>`, which doesn't exist.
+2. Add an item to `registry.json`. List every npm package the file imports in `dependencies`, and other registry items it uses in `registryDependencies` (as `http://localhost:3000/r/<name>.json`). Always include `http://localhost:3000/r/theme.json`.
 3. Add `content/docs/components/<name>.mdx` with a preview, the install command, usage and a props table.
 4. Add a line to `content/docs/changelog.mdx`.
 5. Run `pnpm build`. It builds the registry and the site.

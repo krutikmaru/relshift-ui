@@ -1,0 +1,88 @@
+---
+title: Switch
+description: An on/off control for settings that apply right away.
+---
+
+<Preview>
+  <label className="flex w-full max-w-sm items-center justify-between gap-x-4 type-body-bold text-text-primary">
+    Email me about new components
+    <Switch defaultChecked />
+  </label>
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/switch.json
+```
+
+This adds `components/ui/switch.tsx`, installs `@base-ui/react` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+Put the switch inside a `<label>` with its text. Clicking the text then flips it too, and screen readers read the text as its name.
+
+```tsx
+import { Switch } from '@/components/ui/switch';
+
+export function EmailSetting() {
+  return (
+    <label className="flex items-center justify-between gap-x-4">
+      Email me about new components
+      <Switch defaultChecked />
+    </label>
+  );
+}
+```
+
+When the label sits elsewhere, point to it with `aria-labelledby`, or name the switch with `aria-label`.
+
+The switch is 40×24: grey when off, black (white in dark mode) when on, with a thumb that slides 16px.
+
+## Controlled
+
+```tsx
+const [enabled, setEnabled] = useState(false);
+
+<Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Notifications" />
+```
+
+## Disabled
+
+A disabled switch turns a lighter grey, on or off, and can't be flipped.
+
+<Preview>
+  <Switch disabled aria-label="Off and disabled" />
+  <Switch disabled defaultChecked aria-label="On and disabled" />
+</Preview>
+
+```tsx
+<Switch disabled />
+<Switch disabled defaultChecked />
+```
+
+## Forms
+
+Give the switch a `name` and it is sent with the form it sits in, as `on` when it is on. Set `value` to send something else.
+
+```tsx
+<form action={savePreferences}>
+  <label className="flex items-center justify-between gap-x-4">
+    Weekly digest
+    <Switch name="digest" />
+  </label>
+</form>
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `checked` | `boolean` | |
+| `defaultChecked` | `boolean` | `false` |
+| `onCheckedChange` | `(checked: boolean, details) => void` | |
+| `disabled` | `boolean` | `false` |
+| `name` | `string` | |
+| `value` | `string` | |
+
+Switch also accepts every prop of the [Base UI Switch](https://base-ui.com/react/components/switch), such as `readOnly`, `required` and `inputRef`.

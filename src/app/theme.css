@@ -66,9 +66,6 @@
   --selection: hsl(0 0% 8% / 14%);
   --selection-inverse: hsl(0 0% 100% / 28%);
   --selection-on-brand: hsl(0 0% 100% / 28%);
-  --glass-tooltip: hsl(0 0% 15% / 88%);
-  --glass-text-on-tooltip: hsl(0 0% 100%);
-  --glass-tooltip-shortcut: hsl(0 0% 100% / 10%);
   --glass-coachmark: hsl(0 0% 15% / 88%);
   --glass-text-on-coachmark: hsl(0 0% 100%);
   --glass-text-primary: hsl(0 0% 100%);
@@ -94,6 +91,7 @@
   --glass-cell-button: hsl(0 0% 46% / 48%);
   --glass-cell-button-hover: hsl(0 0% 46% / 56%);
   --glass-divider: hsl(0 0% 93% / 8%);
+  --glass-tooltip-shortcut: hsl(0 0% 100% / 10%);
   --glass-border-primary: hsl(0 0% 93% / 88%);
   --glass-border-primary-hover: hsl(0 0% 93% / 100%);
   --glass-border-secondary: hsl(0 0% 93% / 8%);
@@ -200,9 +198,6 @@
   --selection: hsl(0 0% 100% / 20%);
   --selection-inverse: hsl(0 0% 8% / 16%);
   --selection-on-brand: hsl(0 0% 100% / 28%);
-  --glass-tooltip: hsl(0 0% 100% / 96%);
-  --glass-text-on-tooltip: hsl(0 0% 8%);
-  --glass-tooltip-shortcut: hsl(0 0% 25% / 10%);
   --glass-coachmark: hsl(0 0% 100% / 96%);
   --glass-text-on-coachmark: hsl(0 0% 8%);
   --background: hsl(0 0% 8%);
@@ -304,9 +299,6 @@
   --color-selection: var(--selection);
   --color-selection-inverse: var(--selection-inverse);
   --color-selection-on-brand: var(--selection-on-brand);
-  --color-glass-tooltip: var(--glass-tooltip);
-  --color-glass-text-on-tooltip: var(--glass-text-on-tooltip);
-  --color-glass-tooltip-shortcut: var(--glass-tooltip-shortcut);
   --color-glass-coachmark: var(--glass-coachmark);
   --color-glass-text-on-coachmark: var(--glass-text-on-coachmark);
   --color-glass-text-primary: var(--glass-text-primary);
@@ -332,6 +324,7 @@
   --color-glass-cell-button: var(--glass-cell-button);
   --color-glass-cell-button-hover: var(--glass-cell-button-hover);
   --color-glass-divider: var(--glass-divider);
+  --color-glass-tooltip-shortcut: var(--glass-tooltip-shortcut);
   --color-glass-border-primary: var(--glass-border-primary);
   --color-glass-border-primary-hover: var(--glass-border-primary-hover);
   --color-glass-border-secondary: var(--glass-border-secondary);

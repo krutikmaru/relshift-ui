@@ -1,0 +1,78 @@
+---
+title: Tag
+description: A small solid or outlined label for plain surfaces, such as PRO, Soon or Save 33%.
+---
+
+<Preview>
+  <Tag>PRO</Tag>
+  <Tag tone="tertiary">Soon</Tag>
+  <Tag tone="outline">BETA</Tag>
+  <Tag shape="label" tone="brand">
+    Save 33%
+  </Tag>
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/tag.json
+```
+
+This adds `components/ui/tag.tsx`, installs `class-variance-authority` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+```tsx
+import { Tag } from '@/components/ui/tag';
+
+export function PlanName() {
+  return (
+    <span className="flex items-center gap-x-2">
+      Pro <Tag>PRO</Tag>
+    </span>
+  );
+}
+```
+
+## Tones
+
+| Tone | Use it for |
+| --- | --- |
+| `inverse` | The strongest label, such as "PRO". Black in light mode, white in dark mode. |
+| `tertiary` | Quiet notes, such as "Soon". A grey tint. |
+| `outline` | Status that shouldn't compete with the content, such as "BETA". A 1.5px outline in the text colour. |
+| `brand` | Offers, such as "Save 33%". Blue with white text. |
+
+```tsx
+<Tag>PRO</Tag>
+<Tag tone="tertiary">Soon</Tag>
+<Tag tone="outline">BETA</Tag>
+<Tag tone="brand">Save 33%</Tag>
+```
+
+## Shapes
+
+`pill` is fully round and 20px tall, for labels inside a line of text. `label` has 8px corners and is 24px tall, for labels that stand on their own, such as on a pricing card.
+
+<Preview>
+  <Tag>Pill</Tag>
+  <Tag shape="label">Label</Tag>
+  <Tag tone="outline">Pill</Tag>
+  <Tag shape="label" tone="outline">
+    Label
+  </Tag>
+</Preview>
+
+```tsx
+<Tag>Pill</Tag>
+<Tag shape="label">Label</Tag>
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `tone` | `"inverse" \| "tertiary" \| "outline" \| "brand"` | `"inverse"` |
+| `shape` | `"pill" \| "label"` | `"pill"` |
+
+Tag also accepts every prop of a `<span>` element. `tagStyles` returns the classes, for putting the look on another element. For labels over imagery, use [Badge](/docs/components/badge).
