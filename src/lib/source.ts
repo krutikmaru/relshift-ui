@@ -2,12 +2,17 @@ import { llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
     schema: pageSchema,
+    // Collection options replace the defaults, so apply the preset again.
+    mdxOptions: applyMdxPreset({
+      rehypeCodeOptions: { themes: { light: 'github-light-default', dark: 'github-dark-default' } },
+    }),
     postprocess: {
       includeProcessedMarkdown: true,
     },

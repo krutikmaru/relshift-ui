@@ -34,6 +34,7 @@ The look comes from one reference app. Its colours, sizes, radii, shadows, blur 
 - Keyboard focus is `outline-none focus-visible:ring-4 focus-visible:ring-focus-ring` on every control.
 - Radii: `rounded-lg` 8px (tooltips, tags), `rounded-xl` 12px (menu rows, fields), `rounded-2xl` 16px, `rounded-3xl` 24px (modals), `rounded-menu` 20px, `rounded-card` 24px, `rounded-cell` 28px, `rounded-full` (buttons, pills). The theme pins these, so they are the same in any project.
 - Floating surfaces (menus, tooltips, toasts, search) are glass: `bg-glass-background-primary text-glass-text-primary shadow-glass backdrop-blur-glass`. Glass is dark in both themes; tooltips use `bg-glass-tooltip text-glass-text-on-tooltip`, which flip to white in dark mode.
+- Code blocks in the docs use the Shiki themes `github-light-default` and `github-dark-default`, set in `src/lib/source.ts`. The grey panel behind them comes from `global.css`, not the theme.
 - Icons are 20px with 2px strokes. In registry components use lucide-react with `size={20} strokeWidth={2} absoluteStrokeWidth`; the site uses `src/components/site/icons.tsx`.
 - Inter is the typeface, self-hosted for its `ss07` stylistic set (see `src/app/layout.tsx`). Don't switch to the Google Fonts build: it drops stylistic sets.
 
