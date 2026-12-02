@@ -8,10 +8,11 @@ import { cn } from '@/lib/utils';
 
 /**
  * The docs page list: section headings in 14px grey, then 32px rows of 16px
- * semibold links. A row is grey until hovered (light tint) or current (tint
- * and primary text). Rows pad 12px each side, so callers pull the nav out by
- * 12px to keep the labels on the page's left edge. Used by the sidebar and
- * the phone menu.
+ * semibold links. A row is grey text until hovered (primary text, no tint, so
+ * a hovered row next to the current one doesn't read as a second tinted pill)
+ * or current (tint and primary text). Rows pad 12px each side, so callers
+ * pull the nav out by 12px to keep the labels on the page's left edge. Used
+ * by the sidebar and the phone menu.
  */
 export function DocsNav({ tree, className }: { tree: PageTree.Root; className?: string }) {
   const pathname = usePathname();
@@ -55,7 +56,7 @@ function Item({ item, pathname, depth }: { item: PageTree.Item; pathname: string
           'flex h-8 items-center gap-x-2 rounded-lg px-3 type-body-bold transition-colors ease-out outline-none focus-visible:ring-4 focus-visible:ring-focus-ring [&_svg]:size-5 [&_svg]:shrink-0',
           current
             ? 'bg-background-tertiary text-text-primary'
-            : 'text-text-secondary hover:bg-background-secondary hover:text-text-primary',
+            : 'text-text-secondary hover:text-text-primary',
         )}
       >
         {item.icon}
