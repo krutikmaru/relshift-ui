@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Relshift bolt, the same path as LogoMark in src/components/site/logo.tsx. Text-primary in each browser theme. -->
+  <style>
+    path { fill: #141414; }
+    @media (prefers-color-scheme: dark) { path { fill: #ffffff; } }
+  </style>
+  <path d="M11.871 0L21.725 0L13.725 8L20.259 8L5.037 24L7.7 8L2.275 8C2.275 4 6.811 0 11.871 0Z" />
+</svg>
