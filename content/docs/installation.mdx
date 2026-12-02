@@ -16,13 +16,23 @@ description: Add Relshift UI components to a React project.
 pnpm dlx shadcn@latest init
 ```
 
+## Add the theme
+
+Components need the Relshift theme: its colour tokens, `type-*` text styles, radius, shadows and motion. Each component adds it the first time you install one, or you can add it yourself:
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/theme.json
+```
+
+Then load Inter as described in [Theming](/docs/theming#font).
+
 ## Add a component by URL
 
 ```bash
 pnpm dlx shadcn@latest add http://localhost:3000/r/button.json
 ```
 
-The CLI copies the component into your components folder and installs the npm packages it needs.
+The CLI copies the component into your components folder, installs the npm packages it needs and adds the theme if it is missing.
 
 ## Add a component by name
 

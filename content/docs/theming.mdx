@@ -1,38 +1,183 @@
 ---
 title: Theming
-description: Restyle every component by changing CSS variables.
+description: One set of design tokens for colour, type, radius, shadow, blur and motion, in light and dark.
 ---
 
-Relshift UI components read their colors and radius from the same CSS variables that shadcn uses. You define them once in your global CSS file, and every component follows.
+Every Relshift UI component reads its look from the theme: CSS variables for colour and shadow, Tailwind theme values for radius, blur, easing and breakpoints, and `type-*` utilities for text. Components add the theme on their own when you install them. To add it by itself:
 
-```css title="globals.css"
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --radius: 0.625rem;
-}
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/theme.json
+```
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+The CLI writes the light values into `:root`, the dark values into `.dark`, and the rest into `@theme inline` in your global CSS file. The full list, with every value, is in [`/r/theme.json`](/r/theme.json).
+
+## Colour
+
+Colours are semantic: a component asks for `text-secondary` or `background-tertiary`, never for a grey. Each token has a light and a dark value, and is a Tailwind colour with the same name, so `bg-background-tertiary` and `text-text-secondary` work as utilities.
+
+<ColorSwatches />
+
+| Group | Tokens | Used for |
+| --- | --- | --- |
+| Text | `text-primary`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse` | Headings and labels; body copy; hints and inactive tabs; disabled labels; text on inverse fills |
+| Status text | `text-link-primary`, `text-accent`, `text-positive`, `text-warning`, `text-negative` | Links, highlighted copy and status messages |
+| Background | `background-primary`, `background-secondary`, `background-tertiary`, `background-quaternary` | The page, then three grey tints for cards, fields and buttons |
+| Fills | `background-inverse`, `background-brand`, `background-positive`, `background-warning`, `background-negative-primary` | Primary buttons and solid status fills |
+| Surfaces | `background-modal`, `background-overlay`, `background-backdrop`, `background-disabled` | Modals and sheets, the scrim behind them, the backdrop behind search, disabled controls |
+| Lines | `divider`, `border-secondary`, `border-tertiary`, `border-primary`, `focus-ring` | Hairlines, outlines of quiet controls, strong outlines, keyboard focus |
+
+Most tokens with a `-hover` twin, such as `background-tertiary-hover`, are the colour for hover and press.
+
+The tints are translucent: `background-tertiary` is 8% grey over whatever is below it, so it reads the same on the page, in a card or in a modal.
+
+### Glass
+
+Menus, tooltips, toasts and the search dialog are glass: an 88% dark fill with a 24px backdrop blur and a soft 80px shadow. Glass is the same in both themes, so menus stay dark in light mode. Tooltips are the exception: they turn to white glass in dark mode.
+
+```html
+<div class="rounded-menu bg-glass-background-primary text-glass-text-primary shadow-glass backdrop-blur-glass">
+  …
+</div>
+```
+
+| Token | Used for |
+| --- | --- |
+| `glass-background-primary` | The glass panel |
+| `glass-background-primary-hover` | The highlighted row in a menu |
+| `glass-background-secondary`, `glass-background-tertiary` | Controls on glass, such as a segmented switch |
+| `glass-text-primary`, `glass-text-secondary`, `glass-text-tertiary` | Text and icons on glass |
+| `glass-divider` | Separators in menus |
+| `glass-badge` | Labels over imagery, such as "New" |
+| `glass-tooltip`, `glass-text-on-tooltip` | Tooltips: dark in light mode, white in dark mode |
+
+## Typography
+
+Text styles are utilities that set size, line height, tracking and weight together. They are called `type-*`, not `text-*`, so that class merging never mistakes one for a colour.
+
+<TypeSpecimen />
+
+| Utility | Size / line height | Weight |
+| --- | --- | --- |
+| `type-caption`, `type-caption-bold` | 12 / 16 | 430, 560 |
+| `type-compact`, `type-compact-bold` | 14 / 20 | 430, 560 |
+| `type-body`, `type-body-bold` | 16 / 22 | 430, 560 |
+| `type-feature`, `type-feature-bold` | 20 / 26 | 440, 560 |
+| `type-title-3` | 24 / 30 | 652 |
+| `type-title-2` | 32 / 36 | 652 |
+| `type-title-1` | 44 / 48 | 652 |
+| `type-spotlight` | 60 / 60 | 652 |
+| `type-showcase` | 80 / 80 | 652 |
+
+Four marketing styles step up with the viewport, at 768px and 1200px:
+
+| Utility | Phone | 768px | 1200px |
+| --- | --- | --- | --- |
+| `type-hero` | `title-1` | `spotlight` | `showcase` |
+| `type-section-title` | `title-2` | `title-1` | `title-1` |
+| `type-cta-title` | `title-2` | `title-1` | `spotlight` |
+| `type-card-title` | `feature-bold` | `title-3` | `title-3` |
+
+```tsx
+<h2 className="type-title-3 text-text-primary">Billing</h2>
+<p className="type-body text-text-secondary">Manage your plan and invoices.</p>
+```
+
+### Font
+
+The theme sets `font-sans` to Inter, with stylistic set `ss07` (square dots on i, j and punctuation). Load Inter as a variable font and expose it as `--font-inter`. Google Fonts' build of Inter drops the stylistic sets, so download `InterVariable.woff2` from [rsms.me/inter](https://rsms.me/inter/) and host it yourself:
+
+```tsx title="app/layout.tsx"
+import localFont from 'next/font/local';
+
+const inter = localFont({
+  src: './fonts/InterVariable.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+});
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={inter.variable}>
+      <body>{children}</body>
+    </html>
+  );
 }
 ```
 
-## Variables
+Without `--font-inter`, the theme falls back to an installed Inter, then to the system font.
 
-| Variable | Used for |
+## Radius
+
+The theme pins Tailwind's radius scale to fixed values, so `rounded-xl` is 12px in any project, and adds three named radii.
+
+<RadiusScale />
+
+| Utility | Radius | Used for |
+| --- | --- | --- |
+| `rounded-lg` | 8px | Tooltips, label tags, badges |
+| `rounded-xl` | 12px | Menu rows, medium fields |
+| `rounded-2xl` | 16px | Large fields, callouts, code blocks |
+| `rounded-3xl` | 24px | Modals, the search dialog |
+| `rounded-menu` | 20px | Menus |
+| `rounded-card` | 24px | Cards |
+| `rounded-cell` | 28px | Gallery cells and previews |
+| `rounded-full` | | Buttons, search, switches, segmented controls |
+
+## Shadow, blur and motion
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `shadow-glass` | `0 12px 80px #00000029` | Every glass surface |
+| `shadow-dropdown` | `0 8px 24px`, 12% black (48% in dark) | Popovers on plain surfaces |
+| `shadow-logo-inset` | 0.5px inset hairline | Logos and images, so light ones keep an edge |
+| `shadow-pill` | `0 1px 2px 0 #0000000a` | The pill under a segmented control's option |
+| `blur-glass` | 24px | Behind glass |
+| `blur-backdrop` | 4px | The page behind the search dialog |
+| `ease-sheet` | `cubic-bezier(0.32, 0.72, 0, 1)` | Sheets rising from the bottom on phones |
+| `animate-enter`, `animate-exit` | 150ms ease-out | Popups. Set what they animate from with `--enter-opacity`, `--enter-scale`, `--enter-x` and `--enter-y` |
+
+Colour changes take 150ms with `ease-out`. Sliding pills, such as a segmented control's, take 200ms.
+
+## Focus
+
+Keyboard focus is a 4px ring in 50% blue, never the browser outline:
+
+```tsx
+<button className="outline-none focus-visible:ring-4 focus-visible:ring-focus-ring">…</button>
+```
+
+## Breakpoints
+
+The theme adds `720`, `840`, `1024`, `1280` and `1536` breakpoints, used as `min-720:` or `max-720:`. Tailwind's own `sm` to `2xl` stay.
+
+## shadcn variables
+
+The theme also sets shadcn's variables from the same tokens, so components from other shadcn registries match:
+
+| shadcn variable | Token |
 | --- | --- |
-| `--background`, `--foreground` | Page background and default text |
-| `--primary`, `--primary-foreground` | Main actions, such as the default Button |
-| `--secondary`, `--secondary-foreground` | Less prominent actions |
-| `--accent`, `--accent-foreground` | Hover states of outline and ghost elements |
-| `--muted`, `--muted-foreground` | Subtle backgrounds and secondary text |
-| `--destructive` | Dangerous actions and errors |
-| `--border`, `--input`, `--ring` | Borders, input borders and focus rings |
-| `--radius` | Corner radius scale |
+| `--background`, `--foreground` | `background-primary`, `text-primary` |
+| `--primary`, `--primary-foreground` | `background-inverse`, `text-inverse` |
+| `--secondary` | `background-tertiary` |
+| `--muted`, `--muted-foreground` | `background-secondary`, `text-secondary` |
+| `--accent` | `background-primary-hover` |
+| `--destructive` | `background-negative-primary` |
+| `--border`, `--input` | `border-secondary`, `border-tertiary` |
+| `--ring` | 100% blue; `ring-ring/50` gives the focus ring |
+| `--radius` | 12px |
 
-Each variable has a light value in `:root` and a dark value in `.dark`.
+## Change a token
+
+Override a variable after the theme in your global CSS. For example, a purple primary button:
+
+```css title="globals.css"
+:root {
+  --background-inverse: hsl(275 69% 49%);
+  --background-inverse-hover: hsl(275 81% 41%);
+}
+
+.dark {
+  --background-inverse: hsl(280 97% 72%);
+  --background-inverse-hover: hsl(280 100% 79%);
+}
+```

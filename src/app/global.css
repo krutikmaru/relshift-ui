@@ -1,13 +1,86 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/shadcn.css';
 @import 'fumadocs-ui/css/preset.css';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+/* Design tokens, generated from src/theme/tokens.ts (`pnpm theme:build`). */
+@import './theme.css';
 
 @custom-variant dark (&:is(.dark *));
 
+@theme inline {
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/*
+ * Site layout. These are for this site only and aren't in the registry theme.
+ * The gutter steps with the viewport; the header is one 56px row on phones
+ * and 72px from 840px up.
+ */
+:root {
+  --container-x-padding: 20px;
+  --header-height: 56px;
+  --max-page-width: 1440px;
+  /* Docs columns, from 1024px up (sidebar) and 1280px up (on this page). */
+  --docs-sidebar-width: 256px;
+  --docs-toc-width: 224px;
+  /* Marketing rhythm, stepped at 768px and 1200px. */
+  --mk-hero-top: 64px;
+  --mk-hero-heading: 24px;
+  --mk-cta-row: 40px;
+  --mk-section: 80px;
+  --mk-section-content: 40px;
+  --mk-final-cta: 128px;
+}
+@media (width >= 720px) {
+  :root {
+    --container-x-padding: 24px;
+  }
+}
+@media (width >= 768px) {
+  :root {
+    --mk-hero-top: 96px;
+    --mk-hero-heading: 32px;
+    --mk-cta-row: 64px;
+    --mk-section: 120px;
+    --mk-section-content: 64px;
+    --mk-final-cta: 160px;
+  }
+}
+@media (width >= 840px) {
+  :root {
+    --header-height: 72px;
+  }
+}
+@media (width >= 1200px) {
+  :root {
+    --mk-hero-top: 128px;
+    --mk-hero-heading: 40px;
+    --mk-section: 160px;
+    --mk-section-content: 80px;
+    --mk-final-cta: 200px;
+  }
+}
+@media (width >= 1280px) {
+  :root {
+    --container-x-padding: 32px;
+  }
+}
+
+@utility px-container {
+  padding-inline: var(--container-x-padding);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 html {
   scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--header-height) + 24px);
 }
 
 html > body[data-scroll-locked] {
@@ -15,127 +88,119 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-@theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background-primary text-text-primary;
   }
   html {
     @apply font-sans;
   }
+  /*
+   * Keyboard focus is a 4px ring. Our components draw it with
+   * `focus-visible:ring-4 focus-visible:ring-focus-ring outline-none`; this
+   * fallback gives Fumadocs and other third-party controls the same look.
+   */
+  :where(:focus-visible) {
+    outline: 4px solid var(--focus-ring);
+    outline-offset: 0;
+  }
+}
+
+/*
+ * Docs body. MDX output styled with the type scale instead of Fumadocs'
+ * `prose`: headings in primary, running text in secondary, hairline tables.
+ */
+.docs-prose {
+  @apply type-body text-text-secondary;
+
+  & > :first-child {
+    margin-top: 0;
+  }
+  & :where(p, ul, ol, blockquote, table, figure, pre, img, video, hr, details):not(:where(.not-prose, .not-prose *)) {
+    margin-block: 16px;
+  }
+  & :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+    @apply text-text-primary;
+    scroll-margin-top: calc(var(--header-height) + 24px);
+  }
+  & :where(h2):not(:where(.not-prose, .not-prose *)) {
+    @apply type-title-3;
+    margin: 48px 0 16px;
+  }
+  & :where(h3):not(:where(.not-prose, .not-prose *)) {
+    @apply type-feature-bold;
+    margin: 32px 0 12px;
+  }
+  & :where(h4):not(:where(.not-prose, .not-prose *)) {
+    @apply type-body-bold;
+    margin: 24px 0 8px;
+  }
+  & :where(strong):not(:where(.not-prose, .not-prose *)) {
+    @apply font-[560] text-text-primary;
+  }
+  & :where(a):not(:where(.not-prose, .not-prose *, [data-card])) {
+    @apply text-text-primary underline decoration-border-tertiary underline-offset-2 transition-colors ease-out hover:decoration-text-primary;
+  }
+  & :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    padding-inline-start: 20px;
+  }
+  & :where(ul):not(:where(.not-prose, .not-prose *)) {
+    list-style: disc;
+  }
+  & :where(ol):not(:where(.not-prose, .not-prose *)) {
+    list-style: decimal;
+  }
+  & :where(li):not(:where(.not-prose, .not-prose *)) {
+    margin-block: 6px;
+    padding-inline-start: 4px;
+  }
+  & :where(li)::marker {
+    @apply text-text-tertiary;
+  }
+  & :where(code):not(:where(pre code, .not-prose, .not-prose *)) {
+    @apply rounded-md bg-background-tertiary px-1.5 py-0.5 font-mono text-[0.875em] text-text-primary;
+  }
+  & :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    @apply border-s-2 border-border-tertiary ps-4;
+  }
+  & :where(hr):not(:where(.not-prose, .not-prose *)) {
+    @apply my-12 border-divider;
+  }
+  & :where(img, video):not(:where(.not-prose, .not-prose *)) {
+    @apply rounded-3xl;
+  }
+  & :where(table):not(:where(.not-prose, .not-prose *)) {
+    @apply w-full border-collapse type-compact;
+  }
+  & :where(th):not(:where(.not-prose, .not-prose *)) {
+    @apply border-b border-divider py-3 pe-4 text-start type-compact-bold text-text-primary;
+  }
+  & :where(td):not(:where(.not-prose, .not-prose *)) {
+    @apply border-b border-divider py-3 pe-4 align-top;
+  }
+  & :where(th, td):last-child {
+    padding-inline-end: 0;
+  }
+}
+
+/*
+ * Code blocks (Fumadocs CodeBlock) as tinted 16px panels, no border, in both
+ * Shiki themes. The copy button sits in the corner.
+ */
+.docs-prose figure.shiki,
+.code-panel figure.shiki {
+  @apply my-6 rounded-2xl border-0 bg-background-secondary shadow-none;
+}
+figure.shiki pre {
+  @apply type-compact font-mono tracking-normal;
+  font-weight: 400;
+}
+figure.shiki > div:first-child:has(figcaption) {
+  @apply border-divider;
+}
+figure.shiki figcaption {
+  @apply type-compact-bold text-text-secondary;
 }

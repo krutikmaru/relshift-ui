@@ -1,15 +1,14 @@
 ---
 title: Button
-description: Triggers an action. Six variants and six sizes.
+description: A pill that triggers an action. Five variants, two sizes, icon-only buttons and a loading state.
 ---
 
 <Preview>
-  <Button>Button</Button>
+  <Button>Primary</Button>
   <Button variant="secondary">Secondary</Button>
-  <Button variant="outline">Outline</Button>
+  <Button variant="tertiary">Tertiary</Button>
   <Button variant="ghost">Ghost</Button>
-  <Button variant="destructive">Destructive</Button>
-  <Button variant="link">Link</Button>
+  <Button variant="destructive">Delete</Button>
 </Preview>
 
 ## Installation
@@ -18,7 +17,7 @@ description: Triggers an action. Six variants and six sizes.
 pnpm dlx shadcn@latest add http://localhost:3000/r/button.json
 ```
 
-This adds `components/ui/button.tsx` and installs `@base-ui/react`, `class-variance-authority` and `cn`.
+This adds `components/ui/button.tsx`, installs `@base-ui/react`, `class-variance-authority` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
 
 ## Usage
 
@@ -26,32 +25,91 @@ This adds `components/ui/button.tsx` and installs `@base-ui/react`, `class-varia
 import { Button } from '@/components/ui/button';
 
 export function Example() {
-  return <Button variant="outline">Save changes</Button>;
+  return <Button>Save changes</Button>;
 }
+```
+
+## Variants
+
+| Variant | Use it for |
+| --- | --- |
+| `primary` | The main action on a surface. Black in light mode, white in dark mode. |
+| `secondary` | Other actions next to a primary one. A grey tint. |
+| `tertiary` | Quiet actions that still need an edge. Outlined with a 1px hairline. |
+| `ghost` | Actions in toolbars and lists. No fill until hovered. |
+| `destructive` | Confirming something that can't be undone. Outlined, with a red label. |
+
+```tsx
+<Button>Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="tertiary">Tertiary</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="destructive">Delete</Button>
 ```
 
 ## Sizes
 
+`medium` is 36px tall with a 14px label. `large` is 44px tall with a 16px label.
+
 <Preview>
-  <Button size="sm">Small</Button>
-  <Button>Default</Button>
-  <Button size="lg">Large</Button>
+  <Button>Medium</Button>
+  <Button size="large">Large</Button>
 </Preview>
 
 ```tsx
-<Button size="sm">Small</Button>
-<Button>Default</Button>
-<Button size="lg">Large</Button>
+<Button>Medium</Button>
+<Button size="large">Large</Button>
 ```
 
-For a square button that holds only an icon, use `icon-sm`, `icon` or `icon-lg`, and give it an `aria-label`:
+## Icons
+
+Put an icon before or after the label. Icons are 16px in medium buttons and 20px in large ones, unless you give them a `size-*` class.
+
+For a round button that holds only an icon, use `icon-medium` (36px) or `icon-large` (44px), and give it an `aria-label`:
 
 ```tsx
-import { Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 
-<Button size="icon" aria-label="Add item">
+<Button size="large" variant="secondary">
+  See plans
+  <ArrowRight />
+</Button>
+
+<Button size="icon-medium" variant="secondary" aria-label="Add item">
   <Plus />
 </Button>
+```
+
+## Loading
+
+`loading` keeps the button's width and focus, puts a spinner over the label and ignores clicks until you set it back to `false`.
+
+<Preview>
+  <Button loading>Saving</Button>
+  <Button variant="tertiary" loading>
+    Uploading
+  </Button>
+</Preview>
+
+```tsx
+<Button loading={isSaving} onClick={save}>
+  Save changes
+</Button>
+```
+
+## Disabled
+
+A disabled button turns grey in every variant, instead of fading.
+
+<Preview>
+  <Button disabled>Primary</Button>
+  <Button variant="tertiary" disabled>
+    Tertiary
+  </Button>
+</Preview>
+
+```tsx
+<Button disabled>Primary</Button>
 ```
 
 ## Links
@@ -62,7 +120,7 @@ To make a link look like a button, put `buttonVariants` on the link. Don't wrap 
 import Link from 'next/link';
 import { buttonVariants } from '@/components/ui/button';
 
-<Link href="/pricing" className={buttonVariants({ variant: 'outline' })}>
+<Link href="/pricing" className={buttonVariants({ variant: 'tertiary' })}>
   See pricing
 </Link>
 ```
@@ -71,7 +129,8 @@ import { buttonVariants } from '@/components/ui/button';
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` |
-| `size` | `"sm" \| "default" \| "lg" \| "icon-sm" \| "icon" \| "icon-lg"` | `"default"` |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "ghost" \| "destructive"` | `"primary"` |
+| `size` | `"medium" \| "large" \| "icon-medium" \| "icon-large"` | `"medium"` |
+| `loading` | `boolean` | `false` |
 
-Button also accepts every prop of the [Base UI Button](https://base-ui.com/react/components/button), including `disabled` and `render`.
+Button also accepts every prop of the [Base UI Button](https://base-ui.com/react/components/button), including `disabled`, `focusableWhenDisabled` and `render`.

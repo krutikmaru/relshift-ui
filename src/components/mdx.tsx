@@ -1,5 +1,8 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
+import { Callout } from '@/components/docs/callout';
+import { Card, Cards } from '@/components/docs/cards';
+import { ColorSwatches, RadiusScale, TypeSpecimen } from '@/components/docs/tokens';
 import { Preview } from '@/components/preview';
 import { Button } from '@/registry/ui/button';
 
@@ -8,7 +11,13 @@ import { Button } from '@/registry/ui/button';
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    Callout,
+    Card,
+    Cards,
     Preview,
+    ColorSwatches,
+    TypeSpecimen,
+    RadiusScale,
     Button,
     ...components,
   } satisfies MDXComponents;

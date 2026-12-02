@@ -1,17 +1,14 @@
-import { source } from '@/lib/source';
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-  MarkdownCopyButton,
-  ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
-import { notFound } from 'next/navigation';
-import { getMDXComponents } from '@/components/mdx';
-import type { Metadata } from 'next';
+import { findNeighbour } from 'fumadocs-core/page-tree';
+import { AnchorProvider } from 'fumadocs-core/toc';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { getPageImageUrl, gitConfig } from '@/lib/shared';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PageActions } from '@/components/docs/page-actions';
+import { PageNav } from '@/components/docs/page-nav';
+import { Toc } from '@/components/docs/toc';
+import { getMDXComponents } from '@/components/mdx';
+import { getPageImageUrl } from '@/lib/shared';
+import { source } from '@/lib/source';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -19,28 +16,31 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   if (!page) notFound();
 
   const MDX = page.data.body;
-  const markdownUrl = `${page.url}.md`;
+  const { previous, next } = findNeighbour(source.getPageTree(), page.url);
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
-        />
+    <AnchorProvider toc={page.data.toc} single>
+      <div className="flex gap-x-16">
+        <article className="min-w-0 max-w-[720px] flex-1">
+          <header className="flex flex-col gap-y-6 border-b border-divider pb-8">
+            <div className="flex flex-col gap-y-2">
+              <h1 className="type-title-2 text-text-primary">{page.data.title}</h1>
+              {page.data.description && <p className="type-feature text-text-secondary">{page.data.description}</p>}
+            </div>
+            <PageActions markdownUrl={`${page.url}.md`} />
+          </header>
+          <div className="docs-prose mt-8">
+            <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+          </div>
+          <PageNav previous={previous} next={next} />
+        </article>
+        <aside className="hidden w-(--docs-toc-width) shrink-0 min-1280:block">
+          <div className="sticky top-[calc(var(--header-height)+32px)]">
+            <Toc items={page.data.toc} />
+          </div>
+        </aside>
       </div>
-      <DocsBody>
-        <MDX
-          components={getMDXComponents({
-            // this allows you to link to other pages with relative file paths
-            a: createRelativeLink(source, page),
-          })}
-        />
-      </DocsBody>
-    </DocsPage>
+    </AnchorProvider>
   );
 }
 
@@ -56,8 +56,6 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: page.data.title,
     description: page.data.description,
-    openGraph: {
-      images: getPageImageUrl(page).url,
-    },
+    openGraph: { images: getPageImageUrl(page).url },
   };
 }
