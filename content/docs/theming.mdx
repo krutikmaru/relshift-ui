@@ -1,0 +1,38 @@
+---
+title: Theming
+description: Restyle every component by changing CSS variables.
+---
+
+Relshift UI components read their colors and radius from the same CSS variables that shadcn uses. You define them once in your global CSS file, and every component follows.
+
+```css title="globals.css"
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+}
+```
+
+## Variables
+
+| Variable | Used for |
+| --- | --- |
+| `--background`, `--foreground` | Page background and default text |
+| `--primary`, `--primary-foreground` | Main actions, such as the default Button |
+| `--secondary`, `--secondary-foreground` | Less prominent actions |
+| `--accent`, `--accent-foreground` | Hover states of outline and ghost elements |
+| `--muted`, `--muted-foreground` | Subtle backgrounds and secondary text |
+| `--destructive` | Dangerous actions and errors |
+| `--border`, `--input`, `--ring` | Borders, input borders and focus rings |
+| `--radius` | Corner radius scale |
+
+Each variable has a light value in `:root` and a dark value in `.dark`.

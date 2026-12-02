@@ -1,45 +1,45 @@
-# relshift-ui
+# Relshift UI
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+Open-source React components, blocks and screens that you and your coding agent can install with one command. Components are distributed through a [shadcn](https://ui.shadcn.com)-compatible registry, so you get the source code in your project and own it.
 
-Run development server:
+> **Early development.** The first component, Button, is available. More are on the way.
+
+## Use a component
+
+You need a React project with Tailwind CSS v4 and shadcn set up (`pnpm dlx shadcn@latest init`).
 
 ```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
+pnpm dlx shadcn@latest add http://localhost:3000/r/button.json
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+The registry isn't deployed yet. Until it is, run this repository locally (see below) to serve it at `http://localhost:3000`.
 
-## Explore
+## Built for agents
 
-In the project, you can see:
+- Every docs page is also served as Markdown at `<page>.md`.
+- `/llms.txt` and `/llms-full.txt` give agents the whole documentation.
+- It works with the shadcn MCP server (`pnpm dlx shadcn@latest mcp init`).
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+## Develop
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+You need Node 24 and pnpm.
 
-### Fumadocs MDX
+```bash
+pnpm install
+pnpm dev
+```
 
-Collections are defined with the [Macro API](https://fumadocs.dev/docs/mdx/macro) in `lib/source.ts`.
+Then open http://localhost:3000.
 
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
+| Path | Contents |
+| --- | --- |
+| `src/registry/ui/` | Component source |
+| `registry.json` | Registry index |
+| `content/docs/` | Docs pages (MDX) |
+| `src/app/` | Site routes |
 
-## Learn More
+`pnpm build` builds the registry into `public/r/` and then builds the site.
 
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+[MIT](./LICENSE)

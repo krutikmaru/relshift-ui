@@ -24,3 +24,5 @@ yarn-error.log*
 .env*.local
 .vercel
 next-env.d.ts
+# generated registry (built by `pnpm registry:build`)
+/public/r

@@ -1,0 +1,77 @@
+---
+title: Button
+description: Triggers an action. Six variants and six sizes.
+---
+
+<Preview>
+  <Button>Button</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="destructive">Destructive</Button>
+  <Button variant="link">Link</Button>
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/button.json
+```
+
+This adds `components/ui/button.tsx` and installs `@base-ui/react`, `class-variance-authority` and `cn`.
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button';
+
+export function Example() {
+  return <Button variant="outline">Save changes</Button>;
+}
+```
+
+## Sizes
+
+<Preview>
+  <Button size="sm">Small</Button>
+  <Button>Default</Button>
+  <Button size="lg">Large</Button>
+</Preview>
+
+```tsx
+<Button size="sm">Small</Button>
+<Button>Default</Button>
+<Button size="lg">Large</Button>
+```
+
+For a square button that holds only an icon, use `icon-sm`, `icon` or `icon-lg`, and give it an `aria-label`:
+
+```tsx
+import { Plus } from 'lucide-react';
+
+<Button size="icon" aria-label="Add item">
+  <Plus />
+</Button>
+```
+
+## Links
+
+To make a link look like a button, put `buttonVariants` on the link. Don't wrap a link in `Button`: screen readers would announce it as a button instead of a link.
+
+```tsx
+import Link from 'next/link';
+import { buttonVariants } from '@/components/ui/button';
+
+<Link href="/pricing" className={buttonVariants({ variant: 'outline' })}>
+  See pricing
+</Link>
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` |
+| `size` | `"sm" \| "default" \| "lg" \| "icon-sm" \| "icon" \| "icon-lg"` | `"default"` |
+
+Button also accepts every prop of the [Base UI Button](https://base-ui.com/react/components/button), including `disabled` and `render`.

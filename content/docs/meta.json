@@ -1,0 +1,14 @@
+{
+  "title": "Relshift UI",
+  "description": "Open-source React components, blocks and screens, distributed as a shadcn-compatible registry. Install a component with `pnpm dlx shadcn@latest add http://localhost:3000/r/{name}.json`.",
+  "pages": [
+    "---Get started---",
+    "index",
+    "installation",
+    "theming",
+    "ai-mcp",
+    "changelog",
+    "---Components---",
+    "...components"
+  ]
+}

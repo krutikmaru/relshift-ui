@@ -1,0 +1,43 @@
+---
+title: Installation
+description: Add Relshift UI components to a React project.
+---
+
+<Callout type="warn" title="Not deployed yet">
+  The registry isn't on a public domain yet. The commands on this site use `http://localhost:3000`, which works while you run this repository locally with `pnpm dev`. They will change to the production URL at launch.
+</Callout>
+
+## Requirements
+
+- A React project with Tailwind CSS v4, such as Next.js, Vite or React Router.
+- shadcn set up in that project. If it isn't, run:
+
+```bash
+pnpm dlx shadcn@latest init
+```
+
+## Add a component by URL
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/button.json
+```
+
+The CLI copies the component into your components folder and installs the npm packages it needs.
+
+## Add a component by name
+
+Register the `@relshift` namespace once in your `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@relshift": "http://localhost:3000/r/{name}.json"
+  }
+}
+```
+
+Then add components by name:
+
+```bash
+pnpm dlx shadcn@latest add @relshift/button
+```

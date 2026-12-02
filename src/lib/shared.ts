@@ -1,15 +1,18 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'My App';
+export const appName = 'Relshift UI';
+export const appDescription =
+  'Open-source React components, blocks and screens that you and your coding agent can install with one command.';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
-// fill this with your actual GitHub info, for example:
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
+  user: 'krutikmaru',
+  repo: 'relshift-ui',
   branch: 'main',
 };
+
+export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 
 const getImageUrl = createGetUrl(docsImageRoute);
 

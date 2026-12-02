@@ -1,0 +1,29 @@
+---
+title: AI & MCP
+description: Give your coding agent access to Relshift UI.
+---
+
+## Docs for agents
+
+| URL | Contents |
+| --- | --- |
+| `/llms.txt` | Index of every docs page |
+| `/llms-full.txt` | The whole documentation in one file |
+| `/docs/<page>.md` | Any page as Markdown, for example `/docs/components/button.md` |
+
+Requests for a docs page that send `Accept: text/markdown` also receive Markdown.
+
+## MCP server
+
+The shadcn MCP server lets your agent browse, search and install components from any registry in your `components.json`.
+
+1. Register the `@relshift` namespace, as shown in [Installation](/docs/installation#add-a-component-by-name).
+2. Set up the MCP server for your client:
+
+```bash
+pnpm dlx shadcn@latest mcp init --client claude
+```
+
+The supported clients are `claude`, `cursor`, `vscode`, `codex` and `opencode`.
+
+3. Ask your agent, for example: "Add the Relshift button to the settings page."

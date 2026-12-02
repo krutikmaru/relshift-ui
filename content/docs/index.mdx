@@ -1,13 +1,23 @@
 ---
-title: Hello World
-description: Your first document
+title: Introduction
+description: Open-source React components, blocks and screens that you and your coding agent can install with one command.
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+Relshift UI is a collection of React components built with Tailwind CSS v4 and [Base UI](https://base-ui.com). You don't install it as a package. Each component is copied into your project as source code through the [shadcn](https://ui.shadcn.com) CLI, so you own it and can change anything.
 
-## What is Next?
+Relshift UI is in early development. The first component, [Button](/docs/components/button), is available now.
+
+## Built for coding agents
+
+- Every docs page is also available as Markdown: add `.md` to its URL.
+- [`/llms.txt`](/llms.txt) lists every page, and [`/llms-full.txt`](/llms-full.txt) contains the whole documentation in one file.
+- The [shadcn MCP server](/docs/ai-mcp) can search and install Relshift components for your agent.
+
+## Next steps
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Installation" href="/docs/installation" description="Add your first component." />
+  <Card title="Theming" href="/docs/theming" description="Change colors and radius with CSS variables." />
+  <Card title="AI & MCP" href="/docs/ai-mcp" description="Let your agent find and install components." />
+  <Card title="Button" href="/docs/components/button" description="The first component." />
 </Cards>
