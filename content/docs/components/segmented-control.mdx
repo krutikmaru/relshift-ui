@@ -1,0 +1,309 @@
+---
+title: Segmented Control
+description: Two or more options on one round track, with a pill that slides under the chosen one. Text and icon options, three sizes, glass and ghost variants, and a version made of links.
+---
+
+<Preview>
+  <SegmentedControl defaultValue="yearly" aria-label="Billing interval">
+    <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+    <SegmentedControlItem value="quarterly">Quarterly</SegmentedControlItem>
+  </SegmentedControl>
+  <SegmentedControl size="large" defaultValue="ios" aria-label="Platform">
+    <SegmentedControlItem value="ios">iOS</SegmentedControlItem>
+    <SegmentedControlItem value="web">Web</SegmentedControlItem>
+    <SegmentedControlItem value="site">Site</SegmentedControlItem>
+  </SegmentedControl>
+</Preview>
+
+## Installation
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/segmented-control.json
+```
+
+This adds `components/ui/segmented-control.tsx`, installs `@base-ui/react`, `class-variance-authority` and `cn`, and adds the [theme](/docs/theming) if your project doesn't have it yet.
+
+## Usage
+
+```tsx
+import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
+
+export function BillingInterval() {
+  return (
+    <SegmentedControl defaultValue="yearly" aria-label="Billing interval">
+      <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+      <SegmentedControlItem value="quarterly">Quarterly</SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
+```
+
+The pill slides to the option you pick in 200ms. Options that aren't chosen stay grey, even on hover. Before the page has loaded its JavaScript, the chosen option is filled in place, so the control never renders without its pill.
+
+A segmented control is a radio group. Give it an `aria-label`, or point `aria-labelledby` at a visible label. Tab moves focus to the chosen option, and the arrow keys move between options and choose them.
+
+To control the value yourself, pass `value` and `onValueChange`:
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
+
+export function BillingInterval() {
+  const [interval, setInterval] = useState('yearly');
+  return (
+    <SegmentedControl value={interval} onValueChange={setInterval} aria-label="Billing interval">
+      <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+      <SegmentedControlItem value="quarterly">Quarterly</SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
+```
+
+## Sizes
+
+| Size | Track | Options |
+| --- | --- | --- |
+| `medium` | 36px | 14px labels, 8px side padding, 16px icons |
+| `large` | 44px | 16px labels, 12px side padding, 20px icons |
+| `responsive` | 36px on phones, 44px from 720px up | `medium` on phones, `large` from 720px up |
+| `icon-medium` | 36px | 28px circles for 20px icons |
+| `icon-large` | 44px | 36px circles for 20px icons |
+
+Use `medium` in toolbars, filters and settings rows. Use `large` when the control leads a page or a section, such as a pricing interval. Use `responsive` for a page header that should shrink on phones.
+
+<Preview className="flex-col">
+  <SegmentedControl defaultValue="mobile" aria-label="Platform, medium">
+    <SegmentedControlItem value="mobile">Mobile</SegmentedControlItem>
+    <SegmentedControlItem value="web">Web</SegmentedControlItem>
+    <SegmentedControlItem value="sites">Sites</SegmentedControlItem>
+  </SegmentedControl>
+  <SegmentedControl size="large" defaultValue="mobile" aria-label="Platform, large">
+    <SegmentedControlItem value="mobile">Mobile</SegmentedControlItem>
+    <SegmentedControlItem value="web">Web</SegmentedControlItem>
+    <SegmentedControlItem value="sites">Sites</SegmentedControlItem>
+  </SegmentedControl>
+</Preview>
+
+```tsx
+<SegmentedControl defaultValue="mobile" aria-label="Platform">…</SegmentedControl>
+<SegmentedControl size="large" defaultValue="mobile" aria-label="Platform">…</SegmentedControl>
+<SegmentedControl size="responsive" defaultValue="mobile" aria-label="Platform">…</SegmentedControl>
+```
+
+## Icons
+
+Put an icon before a label. It is 16px in `medium` and 20px in `large`, unless you give it a `size-*` class.
+
+For options that are only icons, use `icon-medium` or `icon-large`, and give every option an `aria-label`:
+
+<Preview>
+  <SegmentedControlIconsDemo />
+</Preview>
+
+```tsx
+import { Moon, Sun, SunMoon } from 'lucide-react';
+
+<SegmentedControl size="icon-medium" defaultValue="system" aria-label="Theme">
+  <SegmentedControlItem value="light" aria-label="Light">
+    <Sun size={20} absoluteStrokeWidth />
+  </SegmentedControlItem>
+  <SegmentedControlItem value="dark" aria-label="Dark">
+    <Moon size={20} absoluteStrokeWidth />
+  </SegmentedControlItem>
+  <SegmentedControlItem value="system" aria-label="System">
+    <SunMoon size={20} absoluteStrokeWidth />
+  </SegmentedControlItem>
+</SegmentedControl>
+```
+
+`absoluteStrokeWidth` keeps lucide's strokes at 2px whatever the icon's size.
+
+### Labels on wide screens, icons on phones
+
+When a header is short of room on phones, swap each label for an icon below 720px. Keep the `aria-label` on each option, since the visible text goes away. Narrow your window to see it:
+
+<Preview>
+  <SegmentedControlPhoneIconsDemo />
+</Preview>
+
+```tsx
+import { Monitor, Smartphone } from 'lucide-react';
+
+<SegmentedControl defaultValue="mobile" aria-label="Platform">
+  <SegmentedControlItem value="mobile" aria-label="Mobile">
+    <Smartphone size={16} absoluteStrokeWidth className="min-720:hidden" />
+    <span className="max-720:hidden">Mobile</span>
+  </SegmentedControlItem>
+  <SegmentedControlItem value="web" aria-label="Web">
+    <Monitor size={16} absoluteStrokeWidth className="min-720:hidden" />
+    <span className="max-720:hidden">Web</span>
+  </SegmentedControlItem>
+</SegmentedControl>
+```
+
+## Variants
+
+| Variant | Use it for |
+| --- | --- |
+| `default` | The page. A grey track with a pill in the page colour: white in light mode, black in dark mode. |
+| `glass` | Menus, popovers and other [glass](/docs/theming#glass) surfaces. A glass track with a pill in the panel's colour. |
+| `ghost` | Compact switches inside a bar, such as a search field's scope. No track and no pill: the chosen option takes the surrounding text colour and the rest are grey. |
+
+<Preview>
+  <SegmentedControlGlassDemo />
+</Preview>
+
+```tsx
+// In a glass menu row.
+<SegmentedControl variant="glass" size="icon-medium" defaultValue="system" aria-label="Theme">
+  …
+</SegmentedControl>
+
+// At the end of a glass search bar.
+<SegmentedControl variant="ghost" size="icon-medium" defaultValue="mobile" aria-label="Platform">
+  …
+</SegmentedControl>
+```
+
+`ghost` options fill the track's full height, so `icon-medium` gives 36px circles.
+
+## Links
+
+To switch between pages, use `SegmentedNav` and `SegmentedNavItem`. It renders a `<nav>` of links, and the current page's link gets `aria-current="page"`. Mark that link `active`; the pill moves when it changes. Try it here (these links stay on this page):
+
+<Preview>
+  <SegmentedNavDemo />
+</Preview>
+
+`SegmentedNavItem` renders an `<a>`. To use your router's link, pass it to `render`:
+
+```tsx
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { SegmentedNav, SegmentedNavItem } from '@/components/ui/segmented-control';
+
+const platforms = [
+  { href: '/saved/mobile', label: 'Mobile' },
+  { href: '/saved/web', label: 'Web' },
+  { href: '/saved/sites', label: 'Sites' },
+];
+
+export function PlatformNav() {
+  const pathname = usePathname();
+  return (
+    <SegmentedNav aria-label="Platform" size="responsive">
+      {platforms.map((platform) => (
+        <SegmentedNavItem
+          key={platform.href}
+          active={pathname.startsWith(platform.href)}
+          render={<Link href={platform.href} />}
+        >
+          {platform.label}
+        </SegmentedNavItem>
+      ))}
+    </SegmentedNav>
+  );
+}
+```
+
+Put it in a layout that the pages share. Then it stays mounted between pages, and the pill slides instead of starting again in its new place.
+
+## Full width
+
+The track is as wide as its options. To fill its container with equal options, add `w-full *:flex-1`:
+
+<Preview>
+  <SegmentedControl defaultValue="day" aria-label="Range" className="w-full max-w-sm *:flex-1">
+    <SegmentedControlItem value="day">Day</SegmentedControlItem>
+    <SegmentedControlItem value="week">Week</SegmentedControlItem>
+    <SegmentedControlItem value="month">Month</SegmentedControlItem>
+  </SegmentedControl>
+</Preview>
+
+```tsx
+<SegmentedControl defaultValue="day" aria-label="Range" className="w-full *:flex-1">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>
+```
+
+## Disabled
+
+Disable one option with `disabled` on the item, or every option with `disabled` on the control. Disabled labels turn a lighter grey and can't be chosen.
+
+<Preview>
+  <SegmentedControl defaultValue="yearly" aria-label="Billing interval">
+    <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+    <SegmentedControlItem value="quarterly">Quarterly</SegmentedControlItem>
+    <SegmentedControlItem value="monthly" disabled>
+      Monthly
+    </SegmentedControlItem>
+  </SegmentedControl>
+</Preview>
+
+```tsx
+<SegmentedControlItem value="monthly" disabled>
+  Monthly
+</SegmentedControlItem>
+```
+
+## Forms
+
+Give the control a `name` and its value is sent with the form it sits in, like a set of radio buttons.
+
+```tsx
+<form action={saveBilling}>
+  <SegmentedControl name="interval" defaultValue="yearly" aria-label="Billing interval">
+    <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+    <SegmentedControlItem value="quarterly">Quarterly</SegmentedControlItem>
+  </SegmentedControl>
+</form>
+```
+
+## Props
+
+### SegmentedControl
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "glass" \| "ghost"` | `"default"` |
+| `size` | `"medium" \| "large" \| "responsive" \| "icon-medium" \| "icon-large"` | `"medium"` |
+| `value` | `Value` | |
+| `defaultValue` | `Value` | |
+| `onValueChange` | `(value: Value, details) => void` | |
+| `disabled` | `boolean` | `false` |
+| `name` | `string` | |
+
+SegmentedControl also accepts every prop of the [Base UI Radio Group](https://base-ui.com/react/components/radio-group), such as `readOnly`, `required` and `form`.
+
+### SegmentedControlItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `Value` | Required |
+| `disabled` | `boolean` | `false` |
+
+SegmentedControlItem also accepts every prop of the [Base UI Radio](https://base-ui.com/react/components/radio-group), including `render`.
+
+### SegmentedNav
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default" \| "glass" \| "ghost"` | `"default"` |
+| `size` | `"medium" \| "large" \| "responsive" \| "icon-medium" \| "icon-large"` | `"medium"` |
+
+SegmentedNav also accepts every prop of a `<nav>` element. Give it an `aria-label`.
+
+### SegmentedNavItem
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `active` | `boolean` | `false` |
+| `render` | `ReactElement \| (props, state) => ReactElement` | `<a>` |
+
+SegmentedNavItem also accepts every prop of an `<a>` element.

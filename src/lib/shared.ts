@@ -14,6 +14,10 @@ export const gitConfig = {
 
 export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 
+/** The header's "Get Pro" and "Sign in" links. Neither page exists yet. */
+export const proUrl = '/pro';
+export const signInUrl = '/sign-in';
+
 const getImageUrl = createGetUrl(docsImageRoute);
 
 export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {

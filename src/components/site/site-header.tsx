@@ -7,7 +7,7 @@ import { SearchTrigger } from '@/components/site/search-trigger';
 import { SiteMenu } from '@/components/site/site-menu';
 import { Tooltip } from '@/components/site/tooltip';
 import { buttonVariants } from '@/registry/ui/button';
-import { githubUrl } from '@/lib/shared';
+import { githubUrl, proUrl, signInUrl } from '@/lib/shared';
 import { source } from '@/lib/source';
 import { cn } from '@/lib/utils';
 
@@ -16,8 +16,8 @@ const iconButton =
 
 /**
  * Sticky header: logo and links, the search pill centred (up to 520px), then
- * GitHub, More and Get started. 72px from 840px up; one 56px row on phones,
- * where the links move into the menu sheet.
+ * GitHub, More, Sign in and Get Pro. 72px from 840px up; one 56px row on
+ * phones, where the links and both buttons move into the menu sheet.
  */
 export function SiteHeader() {
   return (
@@ -48,9 +48,14 @@ export function SiteHeader() {
             <SiteMenu />
             <MobileNav tree={source.getPageTree()} className="min-1024:hidden" />
           </div>
-          <Link href="/docs/installation" className={buttonVariants({ className: 'hidden min-1024:inline-flex' })}>
-            Get started
-          </Link>
+          <div className="hidden items-center gap-x-2 min-1024:flex">
+            <Link href={signInUrl} className={buttonVariants({ variant: 'secondary' })}>
+              Sign in
+            </Link>
+            <Link href={proUrl} className={buttonVariants()}>
+              Get Pro
+            </Link>
+          </div>
         </div>
       </div>
     </header>

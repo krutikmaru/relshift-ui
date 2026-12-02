@@ -599,6 +599,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Two or more options on a round track with a pill that slides under the chosen one. Text or icon options, medium, large and responsive sizes, default, glass and ghost variants, and SegmentedNav for switching pages with links.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

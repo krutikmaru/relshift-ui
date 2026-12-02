@@ -2,10 +2,12 @@
 
 import { Dialog } from '@base-ui/react/dialog';
 import type * as PageTree from 'fumadocs-core/page-tree';
+import Link from 'next/link';
 import { useState } from 'react';
 import { DocsNav } from '@/components/docs/docs-nav';
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from '@/components/site/icons';
-import { githubUrl } from '@/lib/shared';
+import { buttonVariants } from '@/registry/ui/button';
+import { githubUrl, proUrl, signInUrl } from '@/lib/shared';
 import { cn } from '@/lib/utils';
 
 /**
@@ -55,6 +57,14 @@ export function MobileNav({ tree, className }: { tree: PageTree.Root; className?
                 GitHub
                 <ArrowUpRightIcon />
               </a>
+            </div>
+            <div className="mt-4 flex gap-x-2">
+              <Link href={signInUrl} className={buttonVariants({ variant: 'secondary', size: 'large', className: 'flex-1' })}>
+                Sign in
+              </Link>
+              <Link href={proUrl} className={buttonVariants({ size: 'large', className: 'flex-1' })}>
+                Get Pro
+              </Link>
             </div>
           </div>
         </Dialog.Popup>
